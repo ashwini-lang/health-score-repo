@@ -1,0 +1,34 @@
+category_name: Recreational Drugs / Substance Use
+description: Rule-based severity scoring for recreational drug or substance use without major organ damage.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Recreational or Substance Use
+    conditions:
+      any:
+        - conditions_text: "contains(recreational drugs)"
+        - conditions_text: "contains(substance use)"
+        - conditions_text: "contains(cannabis)"
+        - conditions_text: "contains(weed)"
+        - conditions_text: "contains(drug use)"
+        - drug_use: "occasional"
+        - drug_use: "habitual"
+        - drug_use: "non_dependent"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Occasional or habitual recreational drug use without major organ damage."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Substance Use
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "recreational drug or substance use"

@@ -1,0 +1,33 @@
+category_name: Alcohol Consumption
+description: Rule-based severity scoring for alcohol or recreational drug use without major organ damage.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Recreational Drug or Alcohol Use
+    conditions:
+      any:
+        - conditions_text: "contains(alcohol)"
+        - conditions_text: "contains(recreational drugs)"
+        - conditions_text: "contains(cannabis)"
+        - conditions_text: "contains(substance use)"
+        - alcohol_status: "occasional"
+        - alcohol_status: "habitual"
+        - drug_use: "non_dependent"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Occasional or habitual use of alcohol or recreational drugs without major organ damage."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Alcohol/Drug Use
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "alcohol or recreational drug use"

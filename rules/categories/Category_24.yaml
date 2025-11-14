@@ -1,0 +1,43 @@
+category_name: Past / Ongoing Surgery History
+description: Rule-based severity scoring for previous, ongoing, or pending surgeries.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Recovered Major Surgery
+    conditions:
+      any:
+        - conditions_text: "contains(major surgery)"
+        - conditions_text: "contains(knee replacement)"
+        - conditions_text: "contains(appendix removal)"
+        - surgery_status: "recovered"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "History of major surgery such as knee replacement or appendix removal; now fully recovered."
+
+  - name: Moderate Pending or Ongoing Surgery
+    conditions:
+      any:
+        - conditions_text: "contains(pending surgery)"
+        - conditions_text: "contains(awaiting surgery)"
+        - conditions_text: "contains(recent surgery)"
+        - surgery_status: "pending"
+        - surgery_status: "ongoing"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Pending or ongoing surgery with moderate risk due to anesthesia or post-operative complications."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Surgery Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "surgery history"

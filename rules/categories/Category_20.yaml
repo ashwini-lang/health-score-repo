@@ -1,0 +1,57 @@
+category_name: Pregnancy / Reproductive
+description: Rule-based severity scoring for pregnancy-related conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe Pregnancy Condition
+    conditions:
+      any:
+        - conditions_text: "contains(preeclampsia)"
+        - conditions_text: "contains(heart failure)"
+        - pregnancy_status: "preeclampsia"
+        - pregnancy_status: "heart_failure"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Pregnancy with preeclampsia or heart failure."
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Pregnancy With Controlled Conditions
+    conditions:
+      any:
+        - conditions_text: "contains(controlled gdm)"
+        - conditions_text: "contains(gestational diabetes)"
+        - conditions_text: "contains(mild anemia)"
+        - conditions_text: "contains(hypothyroidism)"
+        - pregnancy_risk: "controlled_condition"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Pregnancy with controlled GDM, mild anemia, or hypothyroidism."
+
+  # ------------------ MILD ------------------
+  - name: Mild Normal Pregnancy
+    conditions:
+      any:
+        - conditions_text: "contains(first trimester)"
+        - conditions_text: "contains(second trimester)"
+        - conditions_text: "contains(normal scan)"
+        - pregnancy_status: "normal"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Normal pregnancy in first or second trimester with routine follow-up."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Pregnancy Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "pregnancy"

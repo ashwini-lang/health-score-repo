@@ -1,0 +1,70 @@
+category_name: Eye-Related Disorders
+description: Rule-based severity scoring for chronic, correctable, or manageable eye conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Chronic or Correctable Eye Disorder
+    conditions:
+      any:
+        - conditions_text: "contains(myopia)"
+        - conditions_text: "contains(hyperopia)"
+        - conditions_text: "contains(astigmatism)"
+        - conditions_text: "contains(presbyopia)"
+        - conditions_text: "contains(cataract)"
+        - conditions_text: "contains(glaucoma)"
+        - conditions_text: "contains(early diabetic retinopathy)"
+        - eye_status: "chronic"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Chronic or correctable eye disorder such as refractive errors, cataract, controlled glaucoma, or early retinopathy."
+
+  - name: Moderate Photophobia or Light Sensitivity
+    conditions:
+      any:
+        - conditions_text: "contains(photophobia)"
+        - conditions_text: "contains(light sensitivity)"
+        - conditions_text: "contains(glare discomfort)"
+        - eye_symptom: "light_sensitive"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Light sensitivity or glare-related discomfort managed with protective eyewear or treatment."
+
+  - name: Moderate Blurring of Vision
+    conditions:
+      any:
+        - conditions_text: "contains(blurring)"
+        - conditions_text: "contains(blurred vision)"
+        - eye_symptom: "blurring"
+        - vision_issue: "reversible"
+        - vision_issue: "manageable"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Blurring of vision due to reversible or manageable conditions like refractive errors or early cataract."
+
+  - name: Moderate Recent Eye Checkup (Monitoring)
+    conditions:
+      any:
+        - conditions_text: "contains(eye checkup)"
+        - conditions_text: "contains(eye examination)"
+        - eye_monitoring: "recent"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Recent comprehensive eye checkup indicating monitoring or preventive screening."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Eye Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "eye related disorder"

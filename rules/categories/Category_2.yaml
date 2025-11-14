@@ -1,0 +1,40 @@
+category_name: Hypertension
+description: Rule-based severity scoring for Hypertension.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MILD ------------------
+  - name: Mild Hypertension
+    conditions:
+      all:
+        - bp_systolic: "<= 130"
+        - num_drugs: "<= 1"
+        - complications: "none"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Controlled Hypertension with no complications; BP kept normal with one medicine."
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Hypertension
+    conditions:
+      all:
+        - num_drugs: ">= 2"
+        - complications: "none"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Hypertension requiring 2 or more drugs; harder to control but no organ damage yet."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Hypertension
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "hypertension"

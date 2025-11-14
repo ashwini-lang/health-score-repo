@@ -1,0 +1,27 @@
+category_name: Anemia
+description: Rule-based severity classification for anemia.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MILD ------------------
+  - name: Mild Anemia
+    conditions:
+      all:
+        - anemia_status: "mild"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Mild anemia due to slightly low blood count, usually nutritional."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Anemia
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "mild anemia"

@@ -1,0 +1,72 @@
+category_name: Gastrointestinal / Liver / Transplant Disorders
+description: Rule-based severity scoring for GI, liver, and transplant-related conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe Transplant Case
+    conditions:
+      any:
+        - conditions_text: "contains(transplant)"
+        - transplant_status: "yes"
+        - transplant_type: "kidney"
+        - transplant_type: "liver"
+        - transplant_type: "heart"
+        - transplant_type: "lung"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Renal, liver, heart, or lung transplant requiring lifelong medication."
+
+  - name: Severe Cirrhosis With Complications
+    conditions:
+      any:
+        - conditions_text: "contains(cirrhosis)"
+        - conditions_text: "contains(ascites)"
+        - conditions_text: "contains(fluid in belly)"
+        - conditions_text: "contains(gi bleed)"
+        - conditions_text: "contains(bleeding)"
+        - conditions_text: "contains(confusion)"
+        - liver_status: "cirrhosis_with_complications"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Cirrhosis with complications such as ascites, bleeding, or hepatic encephalopathy."
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Chronic Liver Disease
+    conditions:
+      any:
+        - liver_status: "chronic_non_cirrhotic"
+        - conditions_text: "contains(chronic liver disease)"
+        - conditions_text: "contains(non cirrhotic)"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Chronic liver disease without cirrhosis; liver slightly weak but no severe complications."
+
+  # ------------------ MILD ------------------
+  - name: Mild Gastritis or GERD
+    conditions:
+      any:
+        - conditions_text: "contains(gerd)"
+        - conditions_text: "contains(gastritis)"
+        - conditions_text: "contains(acidity)"
+        - gi_status: "mild"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Gastritis or GERD controlled with medicine and diet."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild GI Disorder
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "mild gastrointestinal disorder"

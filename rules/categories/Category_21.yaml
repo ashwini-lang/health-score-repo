@@ -1,0 +1,31 @@
+category_name: Genetic Disorders
+description: Rule-based severity scoring for inherited and chronic genetic conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe Genetic Disorder
+    conditions:
+      any:
+        - conditions_text: "contains(thalassemia major)"
+        - conditions_text: "contains(cystic fibrosis)"
+        - conditions_text: "contains(muscular dystrophy)"
+        - conditions_text: "contains(genetic disorder)"
+        - genetic_status: "severe"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Chronic inherited conditions like thalassemia major, cystic fibrosis, or muscular dystrophy."
+
+  # ------------------ FALLBACK (SEVERE) ------------------
+  - name: Fallback Severe Genetic Disorder
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: severe
+      score: 1
+      description: "Genetic Disorders"

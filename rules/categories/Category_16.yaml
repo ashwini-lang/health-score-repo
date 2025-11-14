@@ -1,0 +1,47 @@
+category_name: Tumors / Cysts / Cancer
+description: Rule-based severity scoring for tumors, cysts, and cancer conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe Active or Metastatic Cancer
+    conditions:
+      any:
+        - conditions_text: "contains(active cancer)"
+        - conditions_text: "contains(metastatic)"
+        - conditions_text: "contains(cancer spread)"
+        - conditions_text: "contains(chemo)"
+        - conditions_text: "contains(chemotherapy)"
+        - conditions_text: "contains(radiotherapy)"
+        - cancer_status: "active"
+        - cancer_stage: "metastatic"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Active or metastatic cancer requiring chemo, radiotherapy, or with spread to organs."
+
+  # ------------------ MILD ------------------
+  - name: Mild Benign Cysts or Fibroids
+    conditions:
+      any:
+        - conditions_text: "contains(benign cyst)"
+        - conditions_text: "contains(fibroid)"
+        - conditions_text: "contains(benign)"
+        - tumor_type: "benign"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Benign cysts or fibroids that are non-dangerous and stable."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Tumor/Cyst Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "tumors/cysts/cancer"

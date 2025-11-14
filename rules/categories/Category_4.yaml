@@ -1,0 +1,41 @@
+category_name: Seizure Disorder
+description: Rule-based evaluation of epilepsy and seizure severity.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe Epilepsy
+    conditions:
+      any:
+        - seizure_status: "uncontrolled"
+        - recent_fits: "yes"
+        - conditions_text: "contains(repetitive fits)"
+        - conditions_text: "contains(not controlled)"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Uncontrolled epilepsy with repetitive seizures not controlled by medicine."
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Seizure Disorder
+    conditions:
+      all:
+        - seizure_status: "controlled"
+        - recent_fits: "no"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Seizure disorder controlled with medicines; no recent fits."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Seizure Disorder
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "seizure"

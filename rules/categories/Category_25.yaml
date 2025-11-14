@@ -1,0 +1,44 @@
+category_name: Accident / Past Hospitalization History
+description: Rule-based severity scoring for previous accidents, trauma, or hospitalization.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Past Hospitalization (Recovered)
+    conditions:
+      any:
+        - conditions_text: "contains(past hospitalization)"
+        - conditions_text: "contains(recovered hospitalization)"
+        - conditions_text: "contains(previous illness)"
+        - hospital_status: "recovered"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Recovered from past hospitalization due to infection or trauma; currently living normally."
+
+  - name: Moderate Accident History (Recovered or Minor Residual Effects)
+    conditions:
+      any:
+        - conditions_text: "contains(accident history)"
+        - conditions_text: "contains(fracture)"
+        - conditions_text: "contains(trauma)"
+        - conditions_text: "contains(injury)"
+        - accident_status: "recovered"
+        - accident_status: "minor_residual"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Past accident or trauma with full recovery or minor limitations; stable with occasional follow-up."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Accident/Hospitalization Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "accident or past hospitalization"

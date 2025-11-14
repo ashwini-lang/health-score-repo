@@ -1,0 +1,32 @@
+category_name: Joint or Cartilage Disorders
+description: Rule-based severity scoring for chronic or degenerative joint conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Joint or Cartilage Disorder
+    conditions:
+      any:
+        - conditions_text: "contains(osteoarthritis)"
+        - conditions_text: "contains(early rheumatoid arthritis)"
+        - conditions_text: "contains(cartilage degeneration)"
+        - conditions_text: "contains(joint pain)"
+        - joint_status: "chronic"
+        - joint_status: "degenerative"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Chronic or degenerative joint/cartilage disorder causing pain or stiffness but manageable with treatment."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Joint or Cartilage Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "joint or cartilage disorder"

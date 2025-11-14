@@ -1,0 +1,85 @@
+category_name: Respiratory / Breathing Disorders
+description: Rule-based severity scoring for asthma, COPD, DVT, and other respiratory conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe COPD or Respiratory Failure
+    conditions:
+      any:
+        - conditions_text: "contains(severe copd)"
+        - conditions_text: "contains(respiratory failure)"
+        - oxygen_therapy: "home"
+        - hospital_visits: "frequent"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Severe COPD or respiratory failure; requires oxygen at home or frequent hospital admissions."
+
+  - name: Severe DVT or Varicose Veins
+    conditions:
+      any:
+        - conditions_text: "contains(dvt)"
+        - conditions_text: "contains(deep vein thrombosis)"
+        - conditions_text: "contains(varicose vein)"
+        - conditions_text: "contains(venous insufficiency)"
+    outcome:
+      severity: severe
+      score: 1
+      description: "DVT or varicose veins indicating venous insufficiency; risk of embolism and long-term complications."
+
+  - name: Severe CHF (Breathing-related)
+    conditions:
+      any:
+        - conditions_text: "contains(congestive heart failure)"
+        - conditions_text: "contains(chf)"
+        - breathlessness: "at_rest"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Congestive heart failure causing breathlessness or fatigue at rest."
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Persistent Asthma
+    conditions:
+      all:
+        - asthma_type: "persistent"
+        - daily_inhaler: "yes"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Persistent asthma requiring daily controller medication."
+
+  - name: Moderate COPD (Stable)
+    conditions:
+      all:
+        - copd_status: "moderate"
+        - stable: "yes"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Moderate but stable COPD with cough or breathlessness under treatment."
+
+  # ------------------ MILD ------------------
+  - name: Mild Asthma
+    conditions:
+      all:
+        - asthma_type: "mild"
+        - hospital_visits: "none"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Mild asthma with occasional breathing issues managed with inhaler; no hospital visits."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Respiratory Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "mild breathing problem"

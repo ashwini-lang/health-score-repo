@@ -1,0 +1,33 @@
+category_name: Tobacco Use
+description: Rule-based severity scoring for tobacco or nicotine use without major organ damage.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Tobacco or Nicotine Use
+    conditions:
+      any:
+        - conditions_text: "contains(tobacco)"
+        - conditions_text: "contains(smoking)"
+        - conditions_text: "contains(cigarette)"
+        - conditions_text: "contains(nicotine)"
+        - tobacco_status: "occasional"
+        - tobacco_status: "habitual"
+        - smoking_pattern: "non_dependent"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Occasional or habitual tobacco use without major organ damage, but with potential health risks."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Tobacco Use
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "tobacco use"

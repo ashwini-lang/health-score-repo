@@ -1,0 +1,30 @@
+category_name: Autoimmune Disorders
+description: Rule-based severity scoring for autoimmune conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Stable Autoimmune Disease
+    conditions:
+      any:
+        - conditions_text: "contains(rheumatoid arthritis)"
+        - conditions_text: "contains(lupus)"
+        - conditions_text: "contains(autoimmune)"
+        - autoimmune_status: "stable"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Stable autoimmune disease such as rheumatoid arthritis or lupus controlled with medicines."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Autoimmune Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "autoimmune disorder"

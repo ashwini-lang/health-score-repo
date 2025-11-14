@@ -1,0 +1,31 @@
+category_name: HIV / AIDS
+description: Rule-based severity scoring for HIV-related illnesses.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe HIV or AIDS With Infections
+    conditions:
+      any:
+        - conditions_text: "contains(hiv)"
+        - conditions_text: "contains(aids)"
+        - conditions_text: "contains(opportunistic infection)"
+        - conditions_text: "contains(severe infection)"
+        - immune_status: "low"
+    outcome:
+      severity: severe
+      score: 1
+      description: "HIV/AIDS with serious or opportunistic infections indicating severe immune weakness."
+
+  # ------------------ FALLBACK (SEVERE) ------------------
+  - name: Fallback Severe HIV/AIDS Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: severe
+      score: 1
+      description: "HIV/AIDS with infections"

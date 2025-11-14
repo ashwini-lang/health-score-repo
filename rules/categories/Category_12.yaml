@@ -1,0 +1,47 @@
+category_name: Neurological Disorders / Head Trauma
+description: Rule-based severity scoring for neurological and psychiatric conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe Head Trauma With Neurological Complications
+    conditions:
+      any:
+        - conditions_text: "contains(head trauma)"
+        - conditions_text: "contains(head injury)"
+        - conditions_text: "contains(intracranial hemorrhage)"
+        - conditions_text: "contains(loss of consciousness)"
+        - conditions_text: "contains(neuro deficit)"
+        - conditions_text: "contains(memory loss)"
+        - conditions_text: "contains(balance issues)"
+        - conditions_text: "contains(seizures post trauma)"
+        - neuro_status: "post_trauma_complications"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Head trauma with neurological complications such as hemorrhage, LOC, or persistent deficits."
+
+  - name: Severe Psychiatric Illness
+    conditions:
+      any:
+        - conditions_text: "contains(schizophrenia)"
+        - conditions_text: "contains(severe depression)"
+        - conditions_text: "contains(bipolar disorder)"
+        - psych_status: "severe"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Severe psychiatric illness significantly affecting daily life."
+
+  # ------------------ FALLBACK (SEVERE) ------------------
+  - name: Fallback Severe Neurological Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: severe
+      score: 1
+      description: "Nervous System / Neurological Disorders"

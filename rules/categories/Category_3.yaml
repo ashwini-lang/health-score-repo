@@ -1,0 +1,27 @@
+category_name: Hyperlipidemia
+description: Rule-based severity scoring for Cholesterol levels.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MILD ------------------
+  - name: Mild Hyperlipidemia
+    conditions:
+      all:
+        - cholesterol_status: "controlled"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Hyperlipidemia controlled with diet or medicine."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Hyperlipidemia
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "cholesterol"

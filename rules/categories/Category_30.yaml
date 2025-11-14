@@ -1,0 +1,31 @@
+category_name: PCOS
+description: PCOS / Irregular menstruation classified as mild when no complications are present.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MILD ------------------
+  - name: Mild PCOS or Irregular Menstruation
+    conditions:
+      any:
+        - conditions_text: "contains(pcos)"
+        - conditions_text: "contains(irregular menstruation)"
+        - conditions_text: "contains(hormonal imbalance)"
+        - pcos_status: "mild"
+        - pcos_complications: "none"
+    outcome:
+      severity: mild
+      score: 5
+      description: "PCOS or irregular menstruation without complications."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild PCOS Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "pcos / irregular menstruation"

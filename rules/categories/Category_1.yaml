@@ -1,0 +1,55 @@
+category_name: Diabetes
+description: Rule-based severity scoring for Type 2 Diabetes.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MILD ------------------
+  - name: Mild Diabetes
+    conditions:
+      all:
+        - hba1c: "<= 7.0"
+        - num_drugs: "<= 1"
+        - complications: "none"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Controlled Diabetes with no complications."
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Diabetes
+    conditions:
+      all:
+        - hba1c: "> 7.0"
+        - num_drugs: ">= 2"
+        - complications: "early"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Type 2 Diabetes requiring 2+ drugs with early eye, kidney, or nerve issues."
+
+  # ------------------ SEVERE ------------------
+  - name: Severe Diabetes
+    conditions:
+      any:
+        - hba1c: "> 8.0"
+        - complications: "serious"
+        - conditions_text: "contains(dka)"
+        - conditions_text: "contains(kidney failure)"
+        - conditions_text: "contains(serious infection)"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Uncontrolled or complicated diabetes."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Diabetes
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "diabetes"

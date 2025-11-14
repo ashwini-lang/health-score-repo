@@ -1,0 +1,57 @@
+category_name: Kidney / Urinary Disorders
+description: Rule-based severity scoring for kidney and urinary conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe AKI from NSAIDs
+    conditions:
+      any:
+        - conditions_text: "contains(aki)"
+        - conditions_text: "contains(nsaid)"
+        - conditions_text: "contains(acute kidney injury)"
+        - kidney_injury: "nsaid_induced"
+    outcome:
+      severity: severe
+      score: 1
+      description: "NSAID-induced Acute Kidney Injury; risk of recurrence or CKD, needs monitoring."
+
+  - name: Severe CKD Stage 4-5 or Dialysis
+    conditions:
+      any:
+        - ckd_stage: "4"
+        - ckd_stage: "5"
+        - dialysis: "yes"
+        - conditions_text: "contains(dialysis)"
+        - conditions_text: "contains(ckd stage 4)"
+        - conditions_text: "contains(ckd stage 5)"
+    outcome:
+      severity: severe
+      score: 1
+      description: "CKD Stage 4–5 or on dialysis; kidneys severely impaired, risk of transplant need."
+
+  # ------------------ MILD ------------------
+  - name: Mild Resolved Urinary or Minor Infections
+    conditions:
+      any:
+        - conditions_text: "contains(resolved)"
+        - conditions_text: "contains(minor infection)"
+        - conditions_text: "contains(uti resolved)"
+        - kidney_status: "resolved_infection"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Resolved urinary or minor kidney infections."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Kidney Issue
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "minor kidney or uninary disorder"

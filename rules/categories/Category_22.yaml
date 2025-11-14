@@ -1,0 +1,33 @@
+category_name: Skin Problems and Biopsies
+description: Rule-based severity scoring for chronic dermatological conditions and biopsy history.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Skin Problems or Biopsy
+    conditions:
+      any:
+        - conditions_text: "contains(eczema)"
+        - conditions_text: "contains(psoriasis)"
+        - conditions_text: "contains(dermatitis)"
+        - conditions_text: "contains(non-healing ulcer)"
+        - conditions_text: "contains(skin biopsy)"
+        - skin_status: "chronic"
+        - skin_status: "recurrent"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Chronic or recurrent skin problems such as eczema, psoriasis, dermatitis, non-healing ulcers, or biopsy history."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Skin Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "skin problems or biopsy"

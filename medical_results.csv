@@ -1,0 +1,79 @@
+qna_id,proposer_id,category_id,severity_label,severity_score,severity_description,chronic_total,surgery_score,hospital_score,medication_score,total_score
+1,312,1,mild,5,diabetes,5,6,6,1.6,18.6
+2,312,2,mild,5,hypertension,4,6,6,3.2,19.2
+3,313,3,mild,5,cholesterol,5,6,4,3.2,18.2
+4,314,5,moderate,3,heart disease,3,3,6,3.2,15.2
+5,315,8,mild,5,mild breathing problem,5,6,6,4.0,21.0
+6,316,10,mild,5,minor kidney or uninary disorder,5,6,4,1.6,16.6
+7,316,24,moderate,3,surgery history,3,3,6,1.6,13.6
+8,317,12,severe,1,Nervous System / Neurological Disorders,1,6,6,1.6,14.6
+9,318,13,severe,1,Psychiatric / Mental Illness or Disabilities,1,6,6,1.6,14.6
+10,319,24,moderate,3,surgery history,3,3,6,1.6,13.6
+11,319,25,moderate,3,accident or past hospitalization,3,3,6,1.6,13.6
+12,320,26,moderate,3,alcohol or recreational drug use,3,6,6,1.6,16.6
+13,320,27,moderate,3,"Occasional or habitual tobacco use without major organ damage, but with potential health risks.",3,6,6,1.6,16.6
+14,415,1,mild,5,diabetes,5,6,6,1.6,18.6
+15,415,3,mild,5,cholesterol,5,6,6,1.6,18.6
+16,415,13,severe,1,Psychiatric / Mental Illness or Disabilities,1,6,6,1.6,14.6
+17,415,17,moderate,3,Chronic or degenerative joint/cartilage disorder causing pain or stiffness but manageable with treatment.,3,6,6,1.6,16.6
+18,415,19,mild,5,thyroid disorder,5,6,6,1.6,18.6
+19,415,24,moderate,3,surgery history,3,3,6,1.6,13.6
+20,416,1,mild,5,diabetes,3,6,6,3.2,18.2
+21,416,2,mild,5,hypertension,5,6,6,1.6,18.6
+22,416,3,mild,5,cholesterol,5,6,6,3.2,20.2
+23,416,13,severe,1,Psychiatric / Mental Illness or Disabilities,1,6,6,1.6,14.6
+24,416,19,mild,5,thyroid disorder,5,3,6,1.6,15.6
+25,416,24,moderate,3,surgery history,3,3,6,1.6,13.6
+26,416,26,moderate,3,alcohol or recreational drug use,3,6,6,1.6,16.6
+27,417,2,mild,5,hypertension,5,6,6,3.2,20.2
+28,417,8,mild,5,mild breathing problem,5,3,4,3.2,15.2
+29,417,13,severe,1,Psychiatric / Mental Illness or Disabilities,1,6,6,1.6,14.6
+30,417,19,mild,5,thyroid disorder,5,3,6,3.2,17.2
+31,417,24,moderate,3,surgery history,3,3,6,1.6,13.6
+32,418,2,mild,5,hypertension,5,6,6,1.6,18.6
+33,418,3,mild,5,cholesterol,5,6,6,1.6,18.6
+34,418,12,severe,1,Nervous System / Neurological Disorders,1,6,6,1.6,14.6
+35,418,13,severe,1,Psychiatric / Mental Illness or Disabilities,1,6,6,1.6,14.6
+36,418,24,moderate,3,surgery history,3,3,6,1.6,13.6
+37,418,26,moderate,3,alcohol or recreational drug use,3,6,6,1.6,16.6
+38,418,27,moderate,3,tobacco use,3,6,6,1.6,16.6
+39,486,1,mild,5,diabetes,5,6,6,3.2,20.2
+40,486,2,mild,5,hypertension,5,6,6,3.2,20.2
+41,486,3,mild,5,cholesterol,5,6,6,3.2,20.2
+42,486,24,moderate,3,surgery history,3,3,6,1.6,13.6
+43,486,25,moderate,3,accident or past hospitalization,3,3,6,1.6,13.6
+44,486,26,moderate,3,alcohol or recreational drug use,3,6,6,1.6,16.6
+45,487,2,mild,5,hypertension,3,3,6,3.2,15.2
+46,487,5,moderate,3,heart disease,3,3,4,3.2,13.2
+47,487,24,moderate,3,surgery history,3,2,6,3.2,14.2
+48,487,26,moderate,3,alcohol or recreational drug use,3,6,6,1.6,16.6
+49,487,27,moderate,3,tobacco use,3,6,6,1.6,16.6
+50,488,2,mild,5,hypertension,5,6,6,1.6,18.6
+51,488,8,mild,5,mild breathing problem,5,6,4,4.0,19.0
+52,488,9,mild,5,mild gastrointestinal disorder,5,6,6,1.6,18.6
+53,488,26,moderate,3,alcohol or recreational drug use,3,6,6,1.6,16.6
+54,489,12,severe,1,Nervous System / Neurological Disorders,1,6,6,1.6,14.6
+55,489,13,severe,1,Psychiatric / Mental Illness or Disabilities,1,6,6,1.6,14.6
+56,491,1,mild,5,diabetes,5,6,6,3.2,20.2
+57,491,2,mild,5,hypertension,5,6,6,1.6,18.6
+58,491,18,moderate,3,"Chronic or correctable eye disorder such as refractive errors, cataract, controlled glaucoma, or early retinopathy.",3,6,6,1.6,16.6
+59,492,2,mild,5,hypertension,5,3,6,3.2,17.2
+60,492,3,mild,5,cholesterol,5,3,6,1.6,15.6
+61,492,5,moderate,3,heart disease,3,3,6,3.2,15.2
+62,492,26,moderate,3,alcohol or recreational drug use,3,6,6,1.6,16.6
+63,492,27,moderate,3,tobacco use,3,6,6,1.6,16.6
+64,493,12,severe,1,Nervous System / Neurological Disorders,1,6,6,1.6,14.6
+65,493,13,severe,1,Psychiatric / Mental Illness or Disabilities,1,6,4,1.6,12.6
+66,493,22,moderate,3,"Chronic or recurrent skin problems such as eczema, psoriasis, dermatitis, non-healing ulcers, or biopsy history.",3,6,6,1.6,16.6
+67,494,2,mild,5,hypertension,5,6,6,1.6,18.6
+68,494,8,mild,5,mild breathing problem,5,6,6,1.6,18.6
+69,494,27,moderate,3,"Occasional or habitual tobacco use without major organ damage, but with potential health risks.",3,6,6,1.6,16.6
+70,495,17,moderate,3,Chronic or degenerative joint/cartilage disorder causing pain or stiffness but manageable with treatment.,3,6,6,1.6,16.6
+71,495,24,moderate,3,surgery history,3,3,6,1.6,13.6
+72,495,25,moderate,3,accident or past hospitalization,3,3,6,1.6,13.6
+73,576,8,mild,5,mild breathing problem,5,6,6,1.6,18.6
+74,587,8,mild,5,mild breathing problem,5,6,6,1.6,18.6
+75,589,8,mild,5,mild breathing problem,5,6,6,1.6,18.6
+76,590,8,mild,5,mild breathing problem,5,6,6,1.6,18.6
+77,591,8,mild,5,mild breathing problem,5,6,6,1.6,18.6
+78,593,8,mild,5,mild breathing problem,5,6,6,1.6,18.6

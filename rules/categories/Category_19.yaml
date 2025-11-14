@@ -1,0 +1,44 @@
+category_name: Thyroid Disorders
+description: Rule-based severity scoring for thyroid-related conditions.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Uncontrolled Thyroid Disorder
+    conditions:
+      any:
+        - conditions_text: "contains(uncontrolled thyroid)"
+        - conditions_text: "contains(weight change)"
+        - conditions_text: "contains(swelling)"
+        - conditions_text: "contains(tired)"
+        - thyroid_status: "uncontrolled"
+        - thyroid_hormones: "abnormal"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Uncontrolled thyroid disorder with symptoms or abnormal hormone levels."
+
+  # ------------------ MILD ------------------
+  - name: Mild Controlled Thyroid Disorder
+    conditions:
+      any:
+        - conditions_text: "contains(controlled thyroid)"
+        - conditions_text: "contains(on thyroid tablets)"
+        - thyroid_status: "controlled"
+    outcome:
+      severity: mild
+      score: 5
+      description: "Well-controlled thyroid disorder with regular medication and no symptoms."
+
+  # ------------------ FALLBACK (MILD) ------------------
+  - name: Fallback Mild Thyroid Condition
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: mild
+      score: 5
+      description: "thyroid disorder"

@@ -1,0 +1,83 @@
+category_name: Heart Disease
+description: Rule-based classification of cardiac conditions and severity.
+
+options:
+  stop_on_first_match: true
+
+rules:
+
+  # ------------------ SEVERE ------------------
+  - name: Severe CHF
+    conditions:
+      any:
+        - conditions_text: "contains(congestive heart failure)"
+        - conditions_text: "contains(chf)"
+        - heart_status: "severe_chf"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Heart is too weak; shortness of breath or fatigue even at rest."
+
+  - name: Severe CAD - Recent MI
+    conditions:
+      any:
+        - recent_mi: "<= 12"    # months
+        - conditions_text: "contains(recent mi)"
+        - conditions_text: "contains(recent heart attack)"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Coronary artery disease with recent MI (<1 year), high risk of recurrence."
+
+  - name: Severe Arrhythmias with Device
+    conditions:
+      any:
+        - device: "pacemaker"
+        - device: "icd"
+        - conditions_text: "contains(severe arrhythmia)"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Dangerous arrhythmias requiring device support."
+
+  - name: Severe Valvular Heart Disease
+    conditions:
+      any:
+        - conditions_text: "contains(severe valve)"
+        - conditions_text: "contains(valvular heart disease)"
+        - heart_valve_status: "severe"
+    outcome:
+      severity: severe
+      score: 1
+      description: "Severe valve disease; may need surgery."
+
+  # ------------------ MODERATE ------------------
+  - name: Moderate Heart Disease - Post MI
+    conditions:
+      all:
+        - post_mi_months: "> 12"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Stable heart disease post MI (>1 year); no chest pain at rest."
+
+  - name: Moderate Stroke With Mild Deficit
+    conditions:
+      any:
+        - conditions_text: "contains(mild weakness)"
+        - conditions_text: "contains(mild deficit)"
+        - stroke_status: "mild_deficit"
+    outcome:
+      severity: moderate
+      score: 3
+      description: "Stroke with mild weakness but can perform activities normally."
+
+  # ------------------ FALLBACK (MODERATE) ------------------
+  - name: Fallback Moderate Heart Disease
+    conditions:
+      all:
+        - true: true
+    outcome:
+      severity: moderate
+      score: 3
+      description: "heart disease"
